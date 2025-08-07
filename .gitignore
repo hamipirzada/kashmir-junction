@@ -1,0 +1,36 @@
+# Server logs
+*.log
+server_output.log
+server.log
+
+# Debug files
+debug.php
+simple-test.php
+test-site.php
+test-routing.php
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.temp
+
+# Cache
+cache/
+tmp/
+
+# Claude Code specific
+.claude/
