@@ -10,8 +10,12 @@
                         <h2 class="hero-subtitle animate-fade-up delay-200">Like Never Before</h2>
                         <p class="hero-description animate-fade-up delay-400">Experience the paradise on earth across all seasons with our premium, curated tour packages</p>
                         <div class="hero-actions animate-fade-up delay-600">
-                            <a href="/packages" class="btn btn-primary">Explore Packages</a>
-                            <a href="#popular-packages" class="btn btn-outline">View Tours</a>
+                            <a href="https://wa.me/917006000906" class="btn btn-primary" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="tel:+917006000906" class="btn btn-outline">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -24,8 +28,12 @@
                         <h2 class="hero-subtitle animate-fade-up delay-200">Cool Mountain Escapes</h2>
                         <p class="hero-description animate-fade-up delay-400">Escape to the cool valleys and lush meadows during Kashmir's perfect summer season</p>
                         <div class="hero-actions animate-fade-up delay-600">
-                            <a href="/packages" class="btn btn-primary">Book Summer Tour</a>
-                            <a href="#seasonal-highlights" class="btn btn-outline">Learn More</a>
+                            <a href="https://wa.me/917006000906" class="btn btn-primary" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="tel:+917006000906" class="btn btn-outline">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -38,8 +46,12 @@
                         <h2 class="hero-subtitle animate-fade-up delay-200">Golden Kashmir</h2>
                         <p class="hero-description animate-fade-up delay-400">Witness the magical transformation as Kashmir dresses in golden autumn hues</p>
                         <div class="hero-actions animate-fade-up delay-600">
-                            <a href="/packages" class="btn btn-primary">Autumn Packages</a>
-                            <a href="#contact" class="btn btn-outline">Plan Trip</a>
+                            <a href="https://wa.me/917006000906" class="btn btn-primary" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="tel:+917006000906" class="btn btn-outline">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -52,17 +64,18 @@
                         <h2 class="hero-subtitle animate-fade-up delay-200">Snow-Covered Dreams</h2>
                         <p class="hero-description animate-fade-up delay-400">Experience Kashmir's winter magic with snow activities and cozy mountain stays</p>
                         <div class="hero-actions animate-fade-up delay-600">
-                            <a href="/packages" class="btn btn-primary">Winter Tours</a>
-                            <a href="#how-it-works" class="btn btn-outline">How It Works</a>
+                            <a href="https://wa.me/917006000906" class="btn btn-primary" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="tel:+917006000906" class="btn btn-outline">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="swiper-pagination"></div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-    </div>
+            </div>
 </section>
 
 <!-- Popular Packages Section -->
@@ -78,12 +91,7 @@
             <?php foreach($featuredPackages as $index => $package): ?>
             <div class="package-card animate-slide-up" style="animation-delay: <?php echo $index * 200; ?>ms" :class="{ 'animate': inView }">
                 <div class="package-image">
-                    <div class="package-image-placeholder package-<?php echo strtolower($package['season']); ?>">
-                        <div class="package-placeholder-text">
-                            <i class="fas fa-mountain"></i>
-                            <span><?php echo htmlspecialchars($package['title']); ?></span>
-                        </div>
-                    </div>
+                    <img src="<?php echo htmlspecialchars($package['image']); ?>" alt="<?php echo htmlspecialchars($package['title']); ?>" loading="lazy">
                     <div class="package-badge"><?php echo ucfirst($package['season']); ?></div>
                 </div>
                 <div class="package-content">
@@ -91,20 +99,17 @@
                     <p class="package-description"><?php echo htmlspecialchars($package['short_description']); ?></p>
                     <div class="package-details">
                         <span class="package-duration"><i class="fas fa-clock"></i> <?php echo $package['duration']; ?></span>
-                        <span class="package-price">₹<?php echo number_format($package['price']); ?></span>
+                        <span class="package-price">₹<?php echo number_format(array_values($package['pricing'])[0]['price']); ?></span>
                     </div>
                     <div class="package-actions">
-                        <a href="/KashmirJunction/package/<?php echo $package['id']; ?>" class="btn btn-outline">View Details</a>
-                        <a href="/KashmirJunction/book/<?php echo $package['id']; ?>" class="btn btn-primary">Book Now</a>
+                        <button onclick="openPackageModal(<?php echo htmlspecialchars(json_encode($package)); ?>)" class="btn btn-outline">View Details</button>
+                        <button onclick="openBookingModal(<?php echo htmlspecialchars(json_encode($package)); ?>)" class="btn btn-primary">Book Now</button>
                     </div>
                 </div>
             </div>
             <?php endforeach; ?>
         </div>
         
-        <div class="text-center animate-fade-up delay-800">
-            <a href="/packages" class="btn btn-large btn-primary">View All Packages</a>
-        </div>
     </div>
 </section>
 
@@ -159,7 +164,7 @@
                 <div class="swiper-slide">
                     <div class="season-card">
                         <div class="season-image">
-                            <img src="/assets/img/seasons/spring-detail.jpg" alt="Spring in Kashmir">
+                            <img src="/assets/img/hero/team2.jpg" alt="Spring in Kashmir">
                         </div>
                         <div class="season-content">
                             <h3>Spring (March - May)</h3>
@@ -177,7 +182,7 @@
                 <div class="swiper-slide">
                     <div class="season-card">
                         <div class="season-image">
-                            <img src="/assets/img/seasons/summer-detail.jpg" alt="Summer in Kashmir">
+                            <img src="/assets/img/hero/hero2.webp" alt="Summer in Kashmir">
                         </div>
                         <div class="season-content">
                             <h3>Summer (June - August)</h3>
@@ -195,7 +200,7 @@
                 <div class="swiper-slide">
                     <div class="season-card">
                         <div class="season-image">
-                            <img src="/assets/img/seasons/autumn-detail.jpg" alt="Autumn in Kashmir">
+                            <img src="/assets/img/hero/hero3.jpeg" alt="Autumn in Kashmir">
                         </div>
                         <div class="season-content">
                             <h3>Autumn (September - November)</h3>
@@ -213,7 +218,7 @@
                 <div class="swiper-slide">
                     <div class="season-card">
                         <div class="season-image">
-                            <img src="/assets/img/seasons/winter-detail.jpg" alt="Winter in Kashmir">
+                            <img src="/assets/img/hero/hero4.jpg" alt="Winter in Kashmir">
                         </div>
                         <div class="season-content">
                             <h3>Winter (December - February)</h3>
@@ -228,8 +233,7 @@
                     </div>
                 </div>
             </div>
-            <div class="swiper-pagination"></div>
-        </div>
+                    </div>
     </div>
 </section>
 
@@ -255,7 +259,7 @@
                         </div>
                         <p>"Kashmir Junction made our honeymoon absolutely magical! The spring blossom tour was perfectly planned, and our guide Rashid was incredibly knowledgeable about local culture and history."</p>
                         <div class="review-author">
-                            <img src="/assets/img/reviews/couple1.jpg" alt="Priya & Arjun">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&q=80" alt="Priya & Arjun">
                             <div>
                                 <h4>Priya & Arjun</h4>
                                 <span>Mumbai, Maharashtra</span>
@@ -275,7 +279,7 @@
                         </div>
                         <p>"The luxury Kashmir experience exceeded all expectations. From the houseboat on Dal Lake to the helicopter ride to Gulmarg, every moment was perfectly orchestrated."</p>
                         <div class="review-author">
-                            <img src="/assets/img/reviews/family1.jpg" alt="Sharma Family">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80" alt="Sharma Family">
                             <div>
                                 <h4>Sharma Family</h4>
                                 <span>Delhi, India</span>
@@ -295,7 +299,7 @@
                         </div>
                         <p>"Adventure trek was absolutely thrilling! Professional guides, top-notch safety equipment, and breathtaking camping spots. Will definitely book again!"</p>
                         <div class="review-author">
-                            <img src="/assets/img/reviews/group1.jpg" alt="Adventure Group">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&q=80" alt="Adventure Group">
                             <div>
                                 <h4>Adventure Enthusiasts</h4>
                                 <span>Bangalore, Karnataka</span>
@@ -304,8 +308,7 @@
                     </div>
                 </div>
             </div>
-            <div class="swiper-pagination"></div>
-        </div>
+                    </div>
     </div>
 </section>
 
@@ -370,11 +373,196 @@
             <h2 class="cta-title animate-fade-up">Ready to Experience Kashmir?</h2>
             <p class="cta-description animate-fade-up delay-200">Contact us today to plan your perfect Kashmir getaway</p>
             <div class="cta-actions animate-fade-up delay-400">
-                <a href="/packages" class="btn btn-white">Browse Packages</a>
-                <a href="https://wa.me/919876543210" class="btn btn-outline-white" target="_blank">
+                <a href="https://wa.me/917006000906" class="btn btn-outline-white" target="_blank">
                     <i class="fab fa-whatsapp"></i> WhatsApp Us
                 </a>
             </div>
         </div>
     </div>
 </section>
+
+<!-- Package Details Modal -->
+<div id="packageModal" class="modal" style="display: none;">
+    <div class="modal-overlay" onclick="closePackageModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalPackageTitle"></h2>
+            <button class="modal-close" onclick="closePackageModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="package-details-grid">
+                <div class="package-info">
+                    <div class="package-meta">
+                        <span class="package-season" id="modalPackageSeason"></span>
+                        <span class="package-duration" id="modalPackageDuration"></span>
+                    </div>
+                    <div class="package-price-large">₹<span id="modalPackagePrice"></span></div>
+                    
+                    <div class="package-section">
+                        <h3>Description</h3>
+                        <p id="modalPackageDescription"></p>
+                    </div>
+                    
+                    <div class="package-section">
+                        <h3>What's Included</h3>
+                        <div id="modalPackageIncluded"></div>
+                    </div>
+                </div>
+                
+                <div class="package-itinerary">
+                    <h3>Itinerary</h3>
+                    <div id="modalPackageItinerary"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closePackageModal()" class="btn btn-outline">Close</button>
+            <button onclick="switchToBookingModal()" class="btn btn-primary">Book This Package</button>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="modal" style="display: none;">
+    <div class="modal-overlay" onclick="closeBookingModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Book Package: <span id="bookingPackageTitle"></span></h2>
+            <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <input type="hidden" id="bookingPackageId" name="package_id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Full Name *</label>
+                        <input type="text" id="customerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address *</label>
+                        <input type="email" id="customerEmail" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date *</label>
+                        <input type="date" id="preferredDate" name="preferred_date" required>
+                    </div>
+                </div>
+                
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests / Message</label>
+                    <textarea id="specialRequests" name="notes" rows="4" placeholder="Any special requirements, dietary preferences, or questions..."></textarea>
+                </div>
+                
+                <div class="booking-summary">
+                    <div class="summary-item">
+                        <span>Package:</span>
+                        <span id="summaryPackageTitle"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Duration:</span>
+                        <span id="summaryPackageDuration"></span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Package Price:</span>
+                        <span>₹<span id="summaryPackagePrice"></span></span>
+                    </div>
+                    <div class="payment-details">
+                        <div class="payment-item">
+                            <span>Advance Payment:</span>
+                            <span id="summaryAdvancePayment">₹8,000 - ₹15,000</span>
+                        </div>
+                        <div class="payment-item">
+                            <span>Balance Payment:</span>
+                            <span>On arrival or via online transfer</span>
+                        </div>
+                    </div>
+                    <div class="cancellation-policy">
+                        <h5>Cancellation Policy:</h5>
+                        <div class="policy-item">
+                            <span>20 days before:</span>
+                            <span>95% refund</span>
+                        </div>
+                        <div class="policy-item">
+                            <span>&lt;20 days:</span>
+                            <span>No refund (treated as no-show)</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeBookingModal()" class="btn btn-outline">Cancel</button>
+            <button type="submit" form="bookingForm" class="btn btn-primary">Submit Booking</button>
+        </div>
+    </div>
+</div>
+
+<!-- General Booking Modal (from navbar) -->
+<div id="generalBookingModal" class="modal" style="display: none;">
+    <div class="modal-overlay" onclick="closeGeneralBookingModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Book Your Kashmir Experience</h2>
+            <button class="modal-close" onclick="closeGeneralBookingModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="generalBookingForm" onsubmit="submitGeneralBooking(event)">
+                <div class="form-group">
+                    <label for="generalPackageSelect">Select Package *</label>
+                    <select id="generalPackageSelect" name="package_id" required>
+                        <option value="">Choose a package...</option>
+                        <option value="1">3 Nights / 4 Days (2 Adults) - ₹23,000</option>
+                        <option value="2">3 Nights / 4 Days (4 Adults) - ₹34,000</option>
+                        <option value="3">3 Nights / 4 Days (6 Adults) - ₹47,000</option>
+                        <option value="4">4 Nights / 5 Days (2 Adults) - ₹30,000</option>
+                        <option value="5">4 Nights / 5 Days (4 Adults) - ₹42,000</option>
+                        <option value="6">4 Nights / 5 Days (6 Adults) - ₹55,000</option>
+                        <option value="7">5 Nights / 6 Days (2 Adults) - ₹35,000</option>
+                        <option value="8">5 Nights / 6 Days (4 Adults) - ₹53,000</option>
+                        <option value="9">5 Nights / 6 Days (6 Adults) - ₹68,000</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="generalCustomerName">Full Name *</label>
+                        <input type="text" id="generalCustomerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="generalCustomerEmail">Email Address *</label>
+                        <input type="email" id="generalCustomerEmail" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="generalCustomerPhone">Phone Number *</label>
+                        <input type="tel" id="generalCustomerPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="generalPreferredDate">Preferred Date *</label>
+                        <input type="date" id="generalPreferredDate" name="preferred_date" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="generalSpecialRequests">Special Requests / Message</label>
+                    <textarea id="generalSpecialRequests" name="notes" rows="4" placeholder="Any special requirements, dietary preferences, or questions..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeGeneralBookingModal()" class="btn btn-outline">Cancel</button>
+            <button type="submit" form="generalBookingForm" class="btn btn-primary">Submit Booking</button>
+        </div>
+    </div>
+</div>

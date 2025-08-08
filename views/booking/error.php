@@ -161,7 +161,7 @@
                     <i class="fas fa-map-marker-alt"></i>
                 </div>
                 <h4>Visit Our Office</h4>
-                <p>Visit our office in Srinagar to book in person and get personalized recommendations.</p>
+                <p>Visit our office at Model Town-D, Sopore, J&K, 193201 to book in person and get personalized recommendations.</p>
                 <a href="/KashmirJunction/contact" class="btn btn-outline">Get Directions</a>
             </div>
             

@@ -1,12 +1,17 @@
 <?php
 require_once 'controllers/BaseController.php';
-require_once 'models/Package.php';
 
 class HomeController extends BaseController {
     
+    private function getPackages() {
+        return include 'data/packages.php';
+    }
+    
     public function index() {
-        $packageModel = new Package($this->db);
-        $featuredPackages = $packageModel->getAll(true);
+        $allPackages = $this->getPackages();
+        $featuredPackages = array_filter($allPackages, function($package) {
+            return $package['is_featured'] && $package['is_active'];
+        });
         
         $this->render('home/index', [
             'featuredPackages' => $featuredPackages,

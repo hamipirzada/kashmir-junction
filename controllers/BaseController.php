@@ -1,11 +1,8 @@
 <?php
 class BaseController {
-    protected $db;
     
     public function __construct() {
-        require_once 'models/Database.php';
-        $database = new Database();
-        $this->db = $database->getConnection();
+        
     }
     
     protected function render($view, $data = []) {
@@ -14,11 +11,7 @@ class BaseController {
         include "views/{$view}.php";
         $content = ob_get_clean();
         
-        if (strpos($view, 'admin/') === 0) {
-            include 'views/layouts/admin.php';
-        } else {
-            include 'views/layouts/main.php';
-        }
+        include 'views/layouts/main.php';
     }
     
     protected function redirect($url) {

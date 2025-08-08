@@ -6,6 +6,11 @@
     <title><?php echo $title ?? 'Kashmir Junction'; ?></title>
     <meta name="description" content="Discover Kashmir like never before with our premium tour packages. Experience the beauty of Kashmir across all seasons with expert local guides.">
     
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/img/logo.png">
+    <link rel="shortcut icon" type="image/png" href="/assets/img/logo.png">
+    <link rel="apple-touch-icon" href="/assets/img/logo.png">
+    
     <!-- CSS -->
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="/assets/css/animations.css">
@@ -48,10 +53,9 @@
             
             <div class="nav-menu" :class="{ 'nav-menu-active': open }">
                 <a href="/" class="nav-link">Home</a>
-                <a href="/packages" class="nav-link">Packages</a>
                 <a href="/about" class="nav-link">About</a>
                 <a href="/contact" class="nav-link">Contact</a>
-                <a href="/packages" class="nav-link nav-cta">Book Now</a>
+                <button onclick="openGeneralBookingModal()" class="nav-link nav-cta">Book Now</button>
             </div>
             
             <div class="nav-toggle" @click="open = !open">
@@ -77,10 +81,8 @@
                         <p>Your gateway to experiencing the paradise of Kashmir across all seasons.</p>
                     </div>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61578931626315" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/kashmirjunction_?igsh=MXkybDY3ZXQxemloYQ==" target="_blank"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
                 
@@ -88,28 +90,17 @@
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/packages">Tour Packages</a></li>
                         <li><a href="/about">About Us</a></li>
                         <li><a href="/contact">Contact</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-section">
-                    <h4>Popular Destinations</h4>
-                    <ul>
-                        <li><a href="#">Srinagar</a></li>
-                        <li><a href="#">Gulmarg</a></li>
-                        <li><a href="#">Pahalgam</a></li>
-                        <li><a href="#">Sonamarg</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
                     <h4>Contact Info</h4>
                     <div class="contact-info">
-                        <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                        <p><i class="fas fa-phone"></i> +91 7006000906</p>
                         <p><i class="fas fa-envelope"></i> info@kashmirjunction.com</p>
-                        <p><i class="fas fa-map-marker-alt"></i> Srinagar, Jammu & Kashmir</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Model Town-D, Sopore, J&K, 193201</p>
                     </div>
                 </div>
             </div>
@@ -119,6 +110,30 @@
             </div>
         </div>
     </footer>
+
+    <!-- Collapsible Social Media Widget -->
+    <div class="social-media-widget" x-data="{ expanded: false }" @mouseenter="expanded = true" @mouseleave="expanded = false">
+        <div class="social-trigger" :class="{ 'expanded': expanded }">
+            <i class="fas fa-share-alt"></i>
+        </div>
+        <div class="social-icons-container" :class="{ 'expanded': expanded }">
+            <a href="https://wa.me/917006000906" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61578931626315" target="_blank" class="social-icon facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/kashmirjunction_?igsh=MXkybDY3ZXQxemloYQ==" target="_blank" class="social-icon instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="social-icon twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="mailto:info@kashmirjunction.com" class="social-icon email" title="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="/assets/js/main.js"></script>

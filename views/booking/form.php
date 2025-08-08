@@ -106,22 +106,6 @@
                                 <span class="form-hint">Select your preferred departure date</span>
                             </div>
                             
-                            <div class="form-group">
-                                <label for="travelers">Number of Travelers</label>
-                                <div class="travelers-selector">
-                                    <button type="button" @click="decrementTravelers()" class="traveler-btn">-</button>
-                                    <input type="number" 
-                                           id="travelers" 
-                                           name="travelers" 
-                                           x-model="form.travelers"
-                                           min="1" 
-                                           max="8" 
-                                           class="traveler-input"
-                                           readonly>
-                                    <button type="button" @click="incrementTravelers()" class="traveler-btn">+</button>
-                                </div>
-                                <span class="form-hint">Adults (including yourself)</span>
-                            </div>
                         </div>
                         
                         <div class="form-row">
@@ -149,6 +133,7 @@
                             </div>
                         </div>
                     </div>
+                    
                     
                     <!-- Additional Information -->
                     <div class="form-section">
@@ -234,32 +219,46 @@
                         </div>
                     </div>
                     
-                    <div class="price-breakdown" x-data="priceCalculator()">
-                        <h4>Price Breakdown</h4>
+                    <div class="price-breakdown">
+                        <h4>Package Price</h4>
                         
                         <div class="price-item">
-                            <span>Base price (per person)</span>
-                            <span>₹<?php echo number_format($package['price']); ?></span>
-                        </div>
-                        
-                        <div class="price-item" x-show="travelers > 1">
-                            <span x-text="`Number of travelers: ${travelers}`"></span>
-                            <span x-text="`₹${(basePrice * travelers).toLocaleString()}`"></span>
-                        </div>
-                        
-                        <div class="price-item discount" x-show="discount > 0">
-                            <span x-text="discountLabel"></span>
-                            <span class="discount-amount" x-text="`-₹${discount.toLocaleString()}`"></span>
+                            <span><?php echo str_replace('_', ' ', ucwords(array_keys($package['pricing'])[0], '_')); ?></span>
+                            <span>₹<?php echo number_format(array_values($package['pricing'])[0]['price']); ?></span>
                         </div>
                         
                         <div class="price-total">
                             <span>Total Amount</span>
-                            <span class="total-price" x-text="`₹${totalPrice.toLocaleString()}`"></span>
+                            <span class="total-price">₹<?php echo number_format(array_values($package['pricing'])[0]['price']); ?></span>
                         </div>
                         
                         <div class="price-note">
                             <i class="fas fa-info-circle"></i>
                             <small>Final price may vary based on specific dates and availability. GST included.</small>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details">
+                        <h4>Payment Information</h4>
+                        <div class="payment-item">
+                            <span>Advance Payment:</span>
+                            <span>₹<?php echo number_format($package['advance_payment']); ?></span>
+                        </div>
+                        <div class="payment-item">
+                            <span>Balance Payment:</span>
+                            <span>On arrival or via online transfer</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cancellation-policy">
+                        <h4>Cancellation Policy</h4>
+                        <div class="policy-item">
+                            <span>20 days before:</span>
+                            <span>95% refund</span>
+                        </div>
+                        <div class="policy-item">
+                            <span>&lt;20 days:</span>
+                            <span>No refund (treated as no-show)</span>
                         </div>
                     </div>
                     
@@ -341,7 +340,6 @@ function bookingForm() {
             email: '',
             phone: '',
             preferred_date: '',
-            travelers: 2,
             notes: '',
             newsletter: false,
             terms: false
@@ -360,54 +358,10 @@ function bookingForm() {
                    this.form.phone && 
                    this.form.preferred_date && 
                    this.form.terms;
-        },
-        
-        incrementTravelers() {
-            if (this.form.travelers < 8) {
-                this.form.travelers++;
-            }
-        },
-        
-        decrementTravelers() {
-            if (this.form.travelers > 1) {
-                this.form.travelers--;
-            }
         }
     }
 }
 
-// Price Calculator Component
-function priceCalculator() {
-    return {
-        basePrice: <?php echo $package['price']; ?>,
-        travelers: 2,
-        
-        get discount() {
-            if (this.travelers >= 4) {
-                return Math.round(this.basePrice * this.travelers * 0.1); // 10% group discount
-            }
-            return 0;
-        },
-        
-        get discountLabel() {
-            if (this.travelers >= 4) {
-                return 'Group discount (10%)';
-            }
-            return '';
-        },
-        
-        get totalPrice() {
-            return Math.max(0, (this.basePrice * this.travelers) - this.discount);
-        },
-        
-        init() {
-            // Watch for traveler changes from the form
-            this.$watch('$store.bookingForm.travelers', (value) => {
-                this.travelers = value || 2;
-            });
-        }
-    }
-}
 
 // Form Submission Handler
 document.addEventListener('DOMContentLoaded', function() {

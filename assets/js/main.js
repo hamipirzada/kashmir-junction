@@ -19,10 +19,6 @@ function heroSlider() {
                     el: '.swiper-pagination',
                     clickable: true,
                 },
-                navigation: {
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
-                },
             });
         }
     }
@@ -394,6 +390,197 @@ document.addEventListener('DOMContentLoaded', function() {
 //     const img = new Image();
 //     img.src = imageSrc;
 // });
+
+// Modal functionality for package details and booking
+let currentPackageData = null;
+
+function openPackageModal(packageData) {
+    currentPackageData = packageData;
+    
+    // Get price from pricing structure
+    const pricing = packageData.pricing || {};
+    const firstPricingKey = Object.keys(pricing)[0];
+    const packagePrice = pricing[firstPricingKey] ? pricing[firstPricingKey].price : 0;
+    
+    document.getElementById('modalPackageTitle').textContent = packageData.title;
+    document.getElementById('modalPackageSeason').textContent = packageData.season;
+    document.getElementById('modalPackageDuration').textContent = packageData.duration;
+    document.getElementById('modalPackagePrice').textContent = formatPrice(packagePrice);
+    document.getElementById('modalPackageDescription').textContent = packageData.full_description || packageData.short_description;
+    
+    // Format what's included
+    const includedContainer = document.getElementById('modalPackageIncluded');
+    const includedItems = packageData.what_included ? packageData.what_included.split(',') : [];
+    includedContainer.innerHTML = includedItems.map(item => 
+        `<div class="included-item"><i class="fas fa-check"></i> ${item.trim()}</div>`
+    ).join('');
+    
+    // Format itinerary
+    const itineraryContainer = document.getElementById('modalPackageItinerary');
+    const itineraryItems = packageData.itinerary ? packageData.itinerary.split('\n') : [];
+    itineraryContainer.innerHTML = itineraryItems.map(item => 
+        `<div class="itinerary-item">${item.trim()}</div>`
+    ).join('');
+    
+    document.getElementById('packageModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closePackageModal() {
+    document.getElementById('packageModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+function openBookingModal(packageData) {
+    currentPackageData = packageData;
+    
+    // Get price from pricing structure
+    const pricing = packageData.pricing || {};
+    const firstPricingKey = Object.keys(pricing)[0];
+    const packagePrice = pricing[firstPricingKey] ? pricing[firstPricingKey].price : 0;
+    
+    document.getElementById('bookingPackageTitle').textContent = packageData.title;
+    document.getElementById('bookingPackageId').value = packageData.id;
+    document.getElementById('summaryPackageTitle').textContent = packageData.title;
+    document.getElementById('summaryPackageDuration').textContent = packageData.duration;
+    document.getElementById('summaryPackagePrice').textContent = formatPrice(packagePrice);
+    document.getElementById('summaryAdvancePayment').textContent = '₹' + formatPrice(packageData.advance_payment || 8000);
+    
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('preferredDate').min = today;
+    
+    document.getElementById('bookingModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeBookingModal() {
+    document.getElementById('bookingModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // Clear form
+    document.getElementById('bookingForm').reset();
+}
+
+function switchToBookingModal() {
+    closePackageModal();
+    setTimeout(() => {
+        openBookingModal(currentPackageData);
+    }, 300);
+}
+
+function formatPrice(price) {
+    return new Intl.NumberFormat('en-IN').format(price);
+}
+
+
+async function submitBooking(event) {
+    event.preventDefault();
+    
+    const form = event.target;
+    const formData = new FormData(form);
+    
+    // Add loading state
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+    
+    try {
+        const response = await fetch('/booking/submit', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert('Booking submitted successfully! We will contact you soon to confirm your booking.');
+            closeBookingModal();
+        } else {
+            alert('There was an error submitting your booking. Please try again or contact us directly.');
+        }
+    } catch (error) {
+        console.error('Booking submission error:', error);
+        alert('There was an error submitting your booking. Please try again or contact us directly.');
+    } finally {
+        // Reset button state
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+}
+
+// Close modals when clicking outside
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('modal-overlay')) {
+        closePackageModal();
+        closeBookingModal();
+        closeGeneralBookingModal();
+    }
+});
+
+// Close modals with escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closePackageModal();
+        closeBookingModal();
+        closeGeneralBookingModal();
+    }
+});
+
+// General booking modal functions (from navbar)
+function openGeneralBookingModal() {
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('generalPreferredDate').min = today;
+    
+    document.getElementById('generalBookingModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeGeneralBookingModal() {
+    document.getElementById('generalBookingModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // Clear form
+    document.getElementById('generalBookingForm').reset();
+}
+
+async function submitGeneralBooking(event) {
+    event.preventDefault();
+    
+    const form = event.target;
+    const formData = new FormData(form);
+    
+    // Add loading state
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+    
+    try {
+        const response = await fetch('/booking/submit', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert('Booking submitted successfully! We will contact you soon to confirm your booking.');
+            closeGeneralBookingModal();
+        } else {
+            alert('There was an error submitting your booking. Please try again or contact us directly.');
+        }
+    } catch (error) {
+        console.error('General booking submission error:', error);
+        alert('There was an error submitting your booking. Please try again or contact us directly.');
+    } finally {
+        // Reset button state
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+}
 
 // Export for use in other modules
 window.Utils = Utils;

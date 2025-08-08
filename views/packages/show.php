@@ -76,10 +76,29 @@
             </div>
             
             <div class="package-booking-card animate-slide-left">
+                <?php 
+                $pricing_key = array_keys($package['pricing'])[0];
+                $pricing_details = $package['pricing'][$pricing_key];
+                ?>
                 <div class="price-section">
-                    <div class="price-label">Starting from</div>
-                    <div class="price-amount">₹<?php echo number_format($package['price']); ?></div>
-                    <div class="price-note">per person</div>
+                    <div class="price-label">Package Price</div>
+                    <div class="price-amount">₹<?php echo number_format($pricing_details['price']); ?></div>
+                    <div class="price-note"><?php echo str_replace('_', ' ', ucwords($pricing_key, '_')); ?></div>
+                </div>
+                
+                <div class="pricing-options">
+                    <h4>Package Details</h4>
+                    <div class="pricing-table">
+                        <div class="pricing-row">
+                            <span class="group-size"><?php echo str_replace('_', ' ', ucwords($pricing_key, '_')); ?></span>
+                            <span class="vehicle"><?php echo $pricing_details['vehicle']; ?></span>
+                            <span class="accommodation"><?php echo $pricing_details['accommodation']; ?></span>
+                        </div>
+                    </div>
+                    <p class="pricing-note">
+                        <strong>Advance Payment:</strong> ₹<?php echo number_format($package['advance_payment']); ?><br>
+                        <strong>Balance:</strong> On arrival or via online transfer
+                    </p>
                 </div>
                 
                 <div class="booking-actions">
@@ -221,21 +240,38 @@
                             <div class="includes-section">
                                 <h3><i class="fas fa-times-circle"></i> What's Not Included</h3>
                                 <div class="excludes-list">
+                                    <?php 
+                                    $excluded_items = explode(',', $package['what_excluded']);
+                                    foreach($excluded_items as $item):
+                                    ?>
                                     <div class="exclude-item">
                                         <i class="fas fa-times"></i>
-                                        <span>International flights</span>
+                                        <span><?php echo trim(htmlspecialchars($item)); ?></span>
                                     </div>
-                                    <div class="exclude-item">
-                                        <i class="fas fa-times"></i>
-                                        <span>Personal expenses</span>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                            
+                            <div class="includes-section">
+                                <h3><i class="fas fa-info-circle"></i> Payment Details</h3>
+                                <div class="payment-details">
+                                    <div class="payment-item">
+                                        <strong>Advance Payment:</strong> ₹<?php echo number_format($package['advance_payment']); ?>
                                     </div>
-                                    <div class="exclude-item">
-                                        <i class="fas fa-times"></i>
-                                        <span>Travel insurance</span>
+                                    <div class="payment-item">
+                                        <strong>Balance Payment:</strong> On arrival or via online transfer
                                     </div>
-                                    <div class="exclude-item">
-                                        <i class="fas fa-times"></i>
-                                        <span>Alcoholic beverages</span>
+                                </div>
+                            </div>
+                            
+                            <div class="includes-section">
+                                <h3><i class="fas fa-times-circle"></i> Cancellation Policy</h3>
+                                <div class="policy-text">
+                                    <div class="policy-item">
+                                        <strong>20 days before:</strong> 95% refund
+                                    </div>
+                                    <div class="policy-item">
+                                        <strong>&lt;20 days:</strong> No refund (treated as no-show)
                                     </div>
                                 </div>
                             </div>

@@ -1,12 +1,26 @@
 <?php
 require_once 'controllers/BaseController.php';
-require_once 'models/Package.php';
 
 class PackageController extends BaseController {
     
+    private function getPackages() {
+        return include 'data/packages.php';
+    }
+    
+    private function getPackageById($id) {
+        $packages = $this->getPackages();
+        foreach ($packages as $package) {
+            if ($package['id'] == $id && $package['is_active']) {
+                return $package;
+            }
+        }
+        return null;
+    }
+    
     public function index() {
-        $packageModel = new Package($this->db);
-        $packages = $packageModel->getAll();
+        $packages = array_filter($this->getPackages(), function($package) {
+            return $package['is_active'];
+        });
         
         $this->render('packages/index', [
             'packages' => $packages,
@@ -15,23 +29,13 @@ class PackageController extends BaseController {
     }
     
     public function show($id) {
-        error_log("PackageController::show called with id: $id");
-        
-        $packageModel = new Package($this->db);
-        $package = $packageModel->getById($id);
-        
-        error_log("Package found: " . ($package ? "YES" : "NO"));
-        if ($package) {
-            error_log("Package title: " . $package['title']);
-        }
+        $package = $this->getPackageById($id);
         
         if (!$package) {
-            error_log("Redirecting to packages page");
             $this->redirect('/packages');
             return;
         }
         
-        error_log("Rendering package show page");
         $this->render('packages/show', [
             'package' => $package,
             'title' => $package['title'] . ' - Kashmir Junction'

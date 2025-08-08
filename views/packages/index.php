@@ -50,7 +50,7 @@
                  style="animation-delay: <?php echo $index * 100; ?>ms" 
                  :class="{ 'animate': inView }"
                  data-season="<?php echo strtolower($package['season']); ?>"
-                 data-price="<?php echo $package['price']; ?>">
+                 data-price="<?php echo array_values($package['pricing'])[0]['price']; ?>">
                 
                 <div class="package-image-full">
                     <img src="/assets/img/packages/<?php echo json_decode($package['images'])[0] ?? 'default.jpg'; ?>" 
@@ -112,9 +112,9 @@
                     
                     <div class="package-footer">
                         <div class="package-price-full">
-                            <span class="price-label">Starting from</span>
-                            <span class="price-amount">₹<?php echo number_format($package['price']); ?></span>
-                            <span class="price-note">per person</span>
+                            <span class="price-label">Package Price</span>
+                            <span class="price-amount">₹<?php echo number_format(array_values($package['pricing'])[0]['price']); ?></span>
+                            <span class="price-note"><?php echo str_replace('_', ' ', ucwords(array_keys($package['pricing'])[0], '_')); ?></span>
                         </div>
                         
                         <div class="package-actions-full">

@@ -13,7 +13,7 @@
                 <span>About Us</span>
             </div>
             
-            <h1 class="hero-title animate-fade-up delay-200">About Kashmir Junction</h1>
+            <h1 class="hero-title animate-fade-up delay-200">Kashmir Junction</h1>
             <p class="hero-subtitle animate-fade-up delay-400">Your trusted partner for authentic Kashmir experiences since 2015</p>
         </div>
     </div>
@@ -60,11 +60,11 @@
             <div class="story-images animate-slide-left">
                 <div class="image-collage">
                     <div class="main-image">
-                        <img src="/assets/img/about/founder.jpg" alt="Kashmir Junction Founders">
+                        <img src="/assets/img/team/team1.avif" alt="Kashmir Junction Founders">
                     </div>
                     <div class="secondary-images">
-                        <img src="/assets/img/about/team-1.jpg" alt="Our Team">
-                        <img src="/assets/img/about/office.jpg" alt="Our Office">
+                        <img src="/assets/img/team/team2.jpg" alt="Our Team">
+                        <img src="/assets/img/team/team3.jpg" alt="Kashmir Junction Office">
                     </div>
                 </div>
             </div>
@@ -164,7 +164,7 @@
         <div class="team-grid" x-data="{ inView: false }" x-intersect="inView = true">
             <div class="team-member animate-slide-up" style="animation-delay: 0ms" :class="{ 'animate': inView }">
                 <div class="member-image">
-                    <img src="/assets/img/team/founder-ceo.jpg" alt="Ahmad Khan">
+                    <img src="/assets/img/team/team.png" alt="Bhat Sabit">
                     <div class="member-overlay">
                         <div class="social-links">
                             <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
@@ -173,9 +173,9 @@
                     </div>
                 </div>
                 <div class="member-info">
-                    <h4>Ahmad Khan</h4>
+                    <h4>Bhat Sabit</h4>
                     <span class="member-role">Founder & CEO</span>
-                    <p>Born in Srinagar, Ahmad has spent over 15 years in the travel industry. His vision was to create a company that showcases Kashmir's authentic beauty while supporting local communities.</p>
+                    <p>Born in Sopore, Bhat Sabit has spent over 15 years in the travel industry. His vision was to create a company that showcases Kashmir's authentic beauty while supporting local communities.</p>
                     <div class="member-expertise">
                         <span class="expertise-tag">Strategic Planning</span>
                         <span class="expertise-tag">Cultural Heritage</span>
@@ -183,47 +183,6 @@
                 </div>
             </div>
             
-            <div class="team-member animate-slide-up" style="animation-delay: 200ms" :class="{ 'animate': inView }">
-                <div class="member-image">
-                    <img src="/assets/img/team/operations-head.jpg" alt="Fatima Sheikh">
-                    <div class="member-overlay">
-                        <div class="social-links">
-                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="member-info">
-                    <h4>Fatima Sheikh</h4>
-                    <span class="member-role">Head of Operations</span>
-                    <p>With a background in hospitality management, Fatima ensures every tour runs smoothly. Her attention to detail and customer-first approach has earned countless five-star reviews.</p>
-                    <div class="member-expertise">
-                        <span class="expertise-tag">Operations Management</span>
-                        <span class="expertise-tag">Customer Experience</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="team-member animate-slide-up" style="animation-delay: 400ms" :class="{ 'animate': inView }">
-                <div class="member-image">
-                    <img src="/assets/img/team/guide-lead.jpg" alt="Rajesh Kumar">
-                    <div class="member-overlay">
-                        <div class="social-links">
-                            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
-                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="member-info">
-                    <h4>Rajesh Kumar</h4>
-                    <span class="member-role">Lead Tour Guide</span>
-                    <p>A certified mountaineer and local historian, Rajesh brings stories and places to life. His deep knowledge of Kashmir's geography and culture makes every tour educational and entertaining.</p>
-                    <div class="member-expertise">
-                        <span class="expertise-tag">Mountain Guiding</span>
-                        <span class="expertise-tag">Local History</span>
-                    </div>
-                </div>
-            </div>
         </div>
         
         <div class="text-center animate-fade-up delay-800" style="margin-top: 3rem;">
@@ -341,11 +300,7 @@
             <h2 class="cta-title animate-fade-up">Ready to Experience Kashmir with Us?</h2>
             <p class="cta-description animate-fade-up delay-200">Join thousands of travelers who have trusted us with their Kashmir dreams</p>
             <div class="cta-actions animate-fade-up delay-400">
-                <a href="/KashmirJunction/packages" class="btn btn-white btn-large">
-                    <i class="fas fa-mountain"></i>
-                    Explore Our Packages
-                </a>
-                <a href="/KashmirJunction/contact" class="btn btn-outline-white btn-large">
+                <a href="/KashmirJunction/contact" class="btn btn-white btn-large">
                     <i class="fas fa-envelope"></i>
                     Get in Touch
                 </a>

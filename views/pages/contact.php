@@ -1,7 +1,7 @@
 <!-- Contact Hero Section -->
 <section class="contact-hero">
     <div class="hero-background">
-        <img src="/assets/img/contact/contact-hero.jpg" alt="Kashmir Valley">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1920&h=800&fit=crop&q=80" alt="Kashmir Valley">
         <div class="hero-overlay"></div>
     </div>
     
@@ -57,8 +57,7 @@ endif;
                             <h4>Phone</h4>
                             <p>Call us for immediate assistance</p>
                             <div class="contact-details-list">
-                                <a href="tel:+919876543210">+91 9876543210</a>
-                                <a href="tel:+911942345678">+91 194 234 5678</a>
+                                <a href="tel:+917006000906">+91 7006000906</a>
                             </div>
                             <small>Available 24/7 for emergencies</small>
                         </div>
@@ -87,7 +86,7 @@ endif;
                             <h4>WhatsApp</h4>
                             <p>Quick chat with our experts</p>
                             <div class="contact-details-list">
-                                <a href="https://wa.me/919876543210" target="_blank">+91 9876543210</a>
+                                <a href="https://wa.me/917006000906" target="_blank">+91 7006000906</a>
                             </div>
                             <small>Fastest response - usually within minutes</small>
                         </div>
@@ -102,8 +101,8 @@ endif;
                             <p>Visit us in person</p>
                             <div class="address">
                                 <p>Kashmir Junction Tours & Travels<br>
-                                Boulevard Road, Near Dal Lake<br>
-                                Srinagar, Jammu & Kashmir - 190001<br>
+                                Model Town-D, Sopore<br>
+                                J&K, 193201<br>
                                 India</p>
                             </div>
                             <small>Open: 9:00 AM - 8:00 PM (IST)</small>
@@ -171,7 +170,7 @@ endif;
                                        name="phone" 
                                        x-model="form.phone"
                                        class="form-control"
-                                       placeholder="+91 9876543210">
+                                       placeholder="+91 7006000906">
                             </div>
                             
                             <div class="form-group">
@@ -235,28 +234,28 @@ endif;
     <div class="map-container">
         <div class="map-embed">
             <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3347.7!2d74.8!3d34.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDA0JzQ4LjAiTiA3NMKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3347.7!2d74.47!3d34.30!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDE4JzAwLjAiTiA3NMKwMjgnMTIuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
                 width="100%" 
                 height="500" 
                 style="border:0;" 
                 allowfullscreen="" 
                 loading="lazy" 
                 referrerpolicy="no-referrer-when-downgrade"
-                title="Kashmir Junction Office Location">
+                title="Kashmir Junction Office Location - Sopore">
             </iframe>
         </div>
         
         <div class="map-overlay">
             <div class="office-card">
                 <h4><i class="fas fa-map-marker-alt"></i> Visit Our Office</h4>
-                <p>Boulevard Road, Near Dal Lake<br>
-                Srinagar, Kashmir - 190001</p>
+                <p>Model Town-D, Sopore<br>
+                J&K, 193201</p>
                 <div class="office-actions">
                     <a href="https://maps.google.com/directions" target="_blank" class="btn btn-outline btn-sm">
                         <i class="fas fa-directions"></i>
                         Get Directions
                     </a>
-                    <a href="tel:+919876543210" class="btn btn-primary btn-sm">
+                    <a href="tel:+917006000906" class="btn btn-primary btn-sm">
                         <i class="fas fa-phone"></i>
                         Call Now
                     </a>
@@ -346,11 +345,11 @@ endif;
             <h2 class="cta-title animate-fade-up">Still Have Questions?</h2>
             <p class="cta-description animate-fade-up delay-200">Our Kashmir experts are ready to help you plan the perfect trip</p>
             <div class="quick-contact-buttons animate-fade-up delay-400">
-                <a href="tel:+919876543210" class="btn btn-white btn-large">
+                <a href="tel:+917006000906" class="btn btn-white btn-large">
                     <i class="fas fa-phone"></i>
                     Call Now
                 </a>
-                <a href="https://wa.me/919876543210" target="_blank" class="btn btn-outline-white btn-large">
+                <a href="https://wa.me/917006000906" target="_blank" class="btn btn-outline-white btn-large">
                     <i class="fab fa-whatsapp"></i>
                     WhatsApp Us
                 </a>
